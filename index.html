@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            display: grid;
+            justify-content: center;
+            align-items: center;
+        }
+        #container{
+            height: 100vh;
+            width: 500px;
+            color: rgb(12, 134, 241);
+        }
+       #todo_list li{
+        color: rgb(6, 68, 79);
+        list-style: circle;
+       }
+    </style>
+</head>
+<body>
+    <div id="container">
+        <h1>Todo List</h1>
+        <div id="todo_list"> </div>
+        <form>
+            <input type="text" id="new_item" placeholder="Add new item">
+            <button type="submit" id="btn">Add</button>
+        </form>
+
+    </div>
+
+    <script>
+        let todoList = document.getElementById("todo_list")
+        let newItemInput = document.getElementById("new_item")
+        let addBTN = document.getElementById("btn")
+        addBTN.addEventListener("click",(a)=>{
+             a.preventDefault();
+             let newItemText= newItemInput.value
+             
+             if( newItemText=="")
+             {
+                 alert("please Enter somthing");
+             }
+             else
+             {
+                    let mainDiv =  document.createElement("div")
+                        mainDiv.style.height="80px"
+                        mainDiv.style.border="2px solid white"
+                    let newListItem = document.createElement("li");
+                        newListItem.textContent = newItemText
+                        console.log(newListItem);
+                        newListItem.addEventListener("click",()=>{
+                            newListItem.style.textDecoration="line-through"
+                        })
+                        mainDiv.appendChild(newListItem)
+                    todoList.appendChild(newListItem);
+            }
+        })
+    </script>
+</body>
+</html>
